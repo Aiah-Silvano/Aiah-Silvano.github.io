@@ -1,437 +1,150 @@
+/* Bootstrap handles layout, cards, spacing and buttons.
+   This file only adds: font + colors, the blurred pink background, and the card hover glow. */
+
+/* ---------- Font + colors (Bootstrap variables) ---------- */
+:root {
+    --bs-body-font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --bs-body-color: #2b2d33;
+    --bs-secondary-color: #6c6f7a;
+    --bs-border-color: #ececf1;
+
+    /* Change these two to re-color the whole pink theme */
+    --blush: #f9c9dc;      /* background circles */
+    --rose-rgb: 244, 143, 184; /* hover glow (r, g, b) */
+}
+
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 72px;
 }
 
-body {
-    background: linear-gradient(#0F1722, #1E2834, #263240, #202A36);
-    color: white;
-    font-family: 'poppins', sans-serif;
-    scroll-snap-type: y mandatory;
-    scroll-padding-top: 5rem;
+h1 {
+    letter-spacing: -0.02em;
 }
 
-section {
-    scroll-snap-align: start;
-    min-height: 100vh;
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid rgb(var(--rose-rgb));
+    outline-offset: 2px;
 }
 
-.gradient-body {
-    background: linear-gradient(#0F1722, #1E2834, #263240, #202A36);
+/* ---------- Navbar ---------- */
+.navbar {
+    backdrop-filter: blur(12px);
 }
 
-.transparent-bg {
-    background: transparent;
+/* ---------- Small helpers ---------- */
+.measure {
+    max-width: 38rem;
 }
 
-.btn-style {
-    /* background: #d2a941; */
-    color: #ffffff;
-    border: 2px solid #d2a941;
+.icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* Changes color smoothly when your mouse hovers over it */
-.btn-style:hover {
-    background: #d2a941; 
-    color: #263240;
-    
+.profile-photo {
+    object-position: center 20%;
 }
 
-#changing-text {
-    color: #f8cc5e;
-    font-weight: 700;
-}
-
-.neon-text {
-  
-  /* 1. Base text color is white for the bulb core */
-  color: #fff; 
-  
-  /* 2. Stacked text-shadow layers */
-  text-shadow:
-    /* Neon Color glow (medium) */
-    0 0 21px #F7EF8A,
-    0 0 42px #F7EF8A,
-    0 0 82px #F7EF8A,
-    /* Neon Color glow (wide/faded) */
-    0 0 92px #F7EF8A,
-    0 0 98px #F7EF8A,
-    0 0 101px #F7EF8A;
-}
-
-.text-align-justify {
-    text-align: justify;
-}
-
-#about {
-    background: white;
-    color: #263240;
-}
-
-#about a,
-#about .section-title,
-#about p,
-#about h2,
-#about h5,
-#about .lead,
-#about .card-text,
-#about .card-title {
-    color: #263240;
-}
-
-.project-row {
-    display: flex;
-    flex-wrap: wrap;
-}
-
-.project-row > .col {
-    display: flex;
-    align-items: stretch;
-}
-
-.project-row .project-link {
-    display: flex;
-    flex: 1 1 100%;
-    width: 100%;
-}
-
-.project-row .project-link .card {
-    display: flex;
-    flex-direction: column;
-    flex: 1 1 auto;
-    width: 100%;
-}
-
-.project-row .project-link .card-body {
-    display: flex;
-    flex-direction: column;
-    flex: 1 1 auto;
-}
-
-.project-row .project-link .card-body .card-text {
-    margin-top: auto;
-}
-
-.project-row .project-link .card-img-top {
-    min-height: 180px;
-    object-fit: cover;
-}
-
-/* Underline indicator for nav links (active section) */
-.section-title {
-    font-weight: 800;
-    font-style: italic;
-    text-align: center;
-    font-size: clamp(2.25rem, 3.5vw, 3.2rem);
-    letter-spacing: 0.02em;
-}
-
-#about p {
-    font-family: 'poppins', sans-serif;
-}
-
-.project-link .card {
-    min-height: 100%;
-}
-
-#projectModal .modal-dialog {
-    max-width: 1400px;
-    width: 95%;
-}
-
-/* Allow modal body to scroll and constrain to viewport height */
-#projectModal .modal-body {
-    max-height: calc(100vh - 120px);
-    overflow: auto;
-}
-
-/* Stack images vertically and allow vertical scrolling inside modal */
-
-.image-strip {
-    display: block !important;
-    overflow-y: auto !important;
-    padding-bottom: 0.5rem !important;
-    max-height: calc(100vh - 260px) !important;
-    scroll-snap-type: y mandatory !important;
-    -webkit-overflow-scrolling: touch !important;
-}
-
-.image-strip > div,
-.image-strip > .image-item {
-    display: block !important;
-    width: 100% !important;
-    scroll-snap-align: start !important;
-    scroll-snap-stop: always !important;
-    margin-bottom: 2rem !important;
-}
-
-.image-item {
-    padding: 0.5rem 0 !important;
-    box-sizing: border-box !important;
-}
-
-.image-item img {
-    display: block !important;
-    margin: 0 auto !important;
-    width: 75% !important;
-    height: auto !important;
-    max-width: 900px !important;
-    object-fit: contain !important;
-}
-
-/* Override Bootstrap column widths inside modal image strip so images stack vertically */
-.image-strip > .col-12,
-.image-strip > [class*="col-"] {
-    flex: 0 0 100% !important;
-    max-width: 100% !important;
-    width: 100% !important;
-}
-
-/* Constrain images to modal width while preserving aspect ratio */
-#projectModal .image-strip img {
-    display: block;
-    margin: 0 auto;
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    object-fit: contain;
-}
-
-.section-title + .lead {
-    text-align: center;
-}
-
-nav a, .nav-link {
-    color: inherit;
-    text-decoration: none;
-}
-
-/* Removed underline hover/active nav indicator styles */
-
-.about-slide {
-    opacity: 0;
-    transform: translateY(60px);
-    transition: opacity 0.75s ease, transform 0.75s ease;
-}
-.about-slide.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.footer-bg {
-    background-color: #263240 !important;
-}
-
-/* BENTO GALLERY */
-.webdev-bento {
-    --bento-radius: 18px;
-}
-
-.webdev-tile {
-    position: relative;
-    min-height: 260px;
-    overflow: hidden;
-    border-radius: var(--bento-radius);
-    background: #1E2834;
-    color: #fff;
-}
-
-.webdev-main {
-    min-height: 420px;
-    background: #1E2834;
-}
-
-.webdev-image {
-    position: absolute;
+/* ---------- Background: soft blurred circles ---------- */
+.bg-blobs {
+    position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
 }
 
-.webdev-main::after {
+.bg-blobs span {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--blush);
+    filter: blur(90px);
+    opacity: 0.55;
+    animation: drift 28s ease-in-out infinite alternate;
+}
+
+.bg-blobs span:nth-child(1) {
+    width: 420px;
+    height: 420px;
+    top: -140px;
+    left: 8%;
+}
+
+.bg-blobs span:nth-child(2) {
+    width: 360px;
+    height: 360px;
+    top: 12%;
+    right: 4%;
+    opacity: 0.4;
+    animation-duration: 34s;
+    animation-delay: -10s;
+}
+
+.bg-blobs span:nth-child(3) {
+    width: 480px;
+    height: 480px;
+    bottom: -180px;
+    left: 38%;
+    animation-duration: 40s;
+    animation-delay: -18s;
+}
+
+@keyframes drift {
+    to {
+        transform: translate(70px, 50px) scale(1.12);
+    }
+}
+
+/* ---------- Cards: minimal outline + cursor glow on hover ---------- */
+.card {
+    --bs-card-border-radius: 1rem;
+    --bs-card-inner-border-radius: calc(1rem - 1px);
+    --bs-card-border-color: var(--bs-border-color);
+    --bs-card-bg: rgba(255, 255, 255, 0.75);
+}
+
+.spotlight-card {
+    isolation: isolate;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+}
+
+.spotlight-card::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        0deg,
-        rgba(10, 16, 24, 0.95) 0%,
-        rgba(10, 16, 24, 0.55) 45%,
-        rgba(10, 16, 24, 0.05) 100%
-    );
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%),
+            rgba(var(--rose-rgb), 0.2),
+            transparent 70%);
 }
 
-.webdev-overlay {
-    position: absolute;
-    z-index: 1;
-    inset: auto 0 0;
-    padding: 32px;
-}
-
-.webdev-label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: #d2a941;
-}
-
-.webdev-overlay h3 {
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
-}
-
-.webdev-overlay p,
-.webdev-info p,
-.webdev-note p {
-    line-height: 1.8;
-}
-
-.webdev-visit {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: #d2a941;
-    font-weight: 600;
-}
-
-.webdev-info {
-    display: flex;
-    align-items: center;
-    padding: 30px;
-    border: 1px solid rgba(210, 169, 65, 0.25);
-}
-
-.webdev-info-content {
-    max-width: 320px;
-}
-
-.webdev-icon {
-    display: block;
-    margin-bottom: 24px;
-    font-size: 2.2rem;
-    color: #d2a941;
-}
-
-.webdev-info h4 {
-    font-size: 1.4rem;
-}
-
-.webdev-note {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 32px;
-    background: #d2a941;
-    color: #1E2834;
-}
-
-.webdev-note .webdev-label {
-    color: #1E2834;
-}
-
-.webdev-note h3 {
-    max-width: 480px;
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-}
-
-.webdev-note p {
-    max-width: 480px;
-}
-
-.webdev-decoration {
-    flex-shrink: 0;
-    font-size: 3.5rem;
-    opacity: 0.5;
-}
-
-.webdev-link:hover .webdev-image {
-    transform: scale(1.05);
-}
-
-.webdev-link:focus-visible {
-    outline: 3px solid #d2a941;
-    outline-offset: 4px;
-    border-radius: var(--bento-radius);
-}
-
-@media (max-width: 767.98px) {
-    .webdev-main {
-        min-height: 350px;
+@media (hover: hover) {
+    .spotlight-card:hover {
+        border-color: rgba(var(--rose-rgb), 0.45);
     }
 
-    .webdev-tile {
-        min-height: 240px;
-    }
-
-    .webdev-overlay {
-        padding: 24px;
-    }
-
-    .webdev-note {
-        padding: 24px;
-    }
-
-    .webdev-decoration {
-        font-size: 2rem;
+    .spotlight-card:hover::before {
+        opacity: 1;
     }
 }
 
-.webdev-project {
-    display: block;
-    color: white;
-    max-width: 100%;
-}
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 
-.webdev-project-box {
-    position: relative;
-    overflow: hidden;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    aspect-ratio: 4 / 3;
-    background: #1E2834;
-    transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.webdev-project-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.3s ease;
-}
-
-/* White corner accent */
-.webdev-corner {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 45px;
-    height: 45px;
-    background: white;
-    clip-path: polygon(100% 0, 0 0, 100% 100%);
-}
-
-/* Hover effect */
-.webdev-project:hover .webdev-project-box {
-    transform: translateY(-5px);
-    border-color: white;
-}
-
-.webdev-project:hover .webdev-project-box img {
-    transform: scale(1.04);
-}
-
-.webdev-project-title {
-    font-weight: 700;
-    margin-bottom: 6px;
-}
-
-.webdev-project-subtitle {
-    color: rgba(255, 255, 255, 0.65);
-    line-height: 1.6;
-}
-
-.webdev-project:focus-visible .webdev-project-box {
-    outline: 2px solid white;
-    outline-offset: 4px;
+    .bg-blobs span {
+        animation: none;
+    }
 }
