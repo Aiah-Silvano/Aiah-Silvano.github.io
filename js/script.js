@@ -24,3 +24,20 @@ document.addEventListener('pointermove', (event) => {
     card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
     card.style.setProperty('--my', `${event.clientY - rect.top}px`);
 });
+
+// 3. QR code on each Webdev card (built from the card's own link)
+document.querySelectorAll('#webdev .card').forEach((card) => {
+    const link = card.querySelector('a.stretched-link');
+    if (!link) return;
+
+    const qrSrc = 'https://api.qrserver.com/v1/create-qr-code/'
+        + '?size=240x240&margin=0&qzone=2&color=2b2d33&bgcolor=ffffff'
+        + '&data=' + encodeURIComponent(link.href);
+
+    const badge = document.createElement('div');
+    badge.className = 'position-absolute top-0 end-0 m-2 p-1 bg-white border rounded-3';
+    badge.innerHTML = `<img src="${qrSrc}" width="88" height="88" class="d-block"
+        loading="lazy" alt="QR code for ${link.textContent.trim()}">`;
+
+    card.appendChild(badge);
+});
